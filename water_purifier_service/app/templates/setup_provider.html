@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Provider setup{% endblock %}{% block content %}
+<div class="form-shell glass"><span class="eyebrow">INITIAL ADMIN SETUP</span><h1>Create provider account</h1><p class="muted">Set PROVIDER_SETUP_KEY in your environment before using this one-time setup page. The page disappears after the first provider is created.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Provider name</label><input name="name" required><label>Email</label><input type="email" name="email" required><label>Password (8+ characters)</label><input type="password" name="password" minlength="8" required><label>Setup key</label><input type="password" name="setup_key" required><button class="btn primary full">Create provider account</button></form></div>
+{% endblock %}

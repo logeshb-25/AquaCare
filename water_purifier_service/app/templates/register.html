@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Create account{% endblock %}{% block content %}
+<div class="form-shell glass"><span class="eyebrow">GET STARTED</span><h1>Create your account</h1><p class="muted">Keep your purifier and service history in one place.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Full name</label><input name="name" required maxlength="120" placeholder="Your name">
+<label>Email address</label><input type="email" name="email" required placeholder="you@example.com">
+<label>Mobile number</label><input name="phone" maxlength="30" placeholder="+91">
+<label>Service address</label><textarea name="address" rows="2" placeholder="House / street / city"></textarea>
+<label>Password <small>(minimum 8 characters)</small></label><input type="password" name="password" required minlength="8">
+<button class="btn primary full">Create account ↗</button></form><p class="form-foot">Already registered? <a href="{{ url_for('main.login') }}">Sign in</a></p></div>
+{% endblock %}

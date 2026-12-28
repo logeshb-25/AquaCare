@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Book service{% endblock %}{% block content %}
+<div class="form-shell wide glass"><span class="eyebrow">SERVICE APPOINTMENT</span><h1>Book a service</h1><p class="muted">Describe the issue and choose a preferred appointment slot.</p>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Select purifier *</label><select name="purifier_id" required>{% for p in purifiers %}<option value="{{ p.id }}">{{ p.brand }} {{ p.model_name }} · {{ p.serial_number or 'No serial' }}</option>{% endfor %}</select>
+<label>What problem are you facing? *</label><select name="problem" required>{% for p in problems %}<option>{{ p }}</option>{% endfor %}</select>
+<label>Describe the problem</label><textarea name="description" rows="4" placeholder="Tell us what happened, when it started, and any useful details."></textarea>
+<div class="form-row"><div><label>Preferred date *</label><input type="date" name="service_date" min="{{ today }}" required></div><div><label>Available time slot *</label><select name="time_slot" required>{% for s in slots %}<option>{{ s }}</option>{% endfor %}</select></div></div>
+<div class="notice-inline">Appointments are subject to provider confirmation. Time slots have limited capacity.</div><button class="btn primary full">Submit service request ↗</button></form></div>
+{% endblock %}

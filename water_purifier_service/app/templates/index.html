@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">SMART WATER CARE · MADE SIMPLE</span>
+    <h1>Pure water deserves<br><span>proactive care.</span></h1>
+    <p>Book trusted purifier maintenance, track every service, and never miss your next 90-day check-up.</p>
+    <div class="hero-actions"><a class="btn primary" href="{{ url_for('main.register') }}">Book a service <span>↗</span></a><a class="btn ghost" href="{{ url_for('main.login') }}">Provider sign in</a></div>
+    <div class="hero-proof"><span class="proof-icon">✓</span> Easy booking <span class="proof-icon">✓</span> 90-day reminders <span class="proof-icon">✓</span> Service history</div>
+  </div>
+  <div class="hero-visual glass">
+    <div class="visual-top"><span class="live-dot"></span> YOUR WATER CARE, AT A GLANCE <span class="visual-menu">•••</span></div>
+    <div class="water-orb"><div class="orb-inner">H₂O</div></div>
+    <div class="visual-caption"><strong>Care that keeps flowing.</strong><span>Maintenance reminders, right on time.</span></div>
+    <div class="floating-card"><span class="mini-icon">◷</span><div><strong>90 days</strong><small>Next service cycle</small></div><span class="tiny-check">✓</span></div>
+  </div>
+</section>
+<section class="section-head"><div><span class="eyebrow">OUR SOLUTIONS</span><h2>Water care essentials</h2></div><p>Explore example machines and service products.</p></section>
+<div class="machine-grid">
+{% for m in machines %}
+  <article class="glass machine-card"><div class="machine-art"><span>💧</span><small>{{ m.purifier_type }}</small></div><div class="machine-info"><span class="eyebrow">{{ m.brand }}</span><h3>{{ m.name }}</h3><p>{{ m.description }}</p><div class="machine-bottom"><strong>₹{{ '%.0f'|format(m.price) }}</strong><span>Catalogue price</span></div></div></article>
+{% endfor %}
+</div>
+<section class="cta-strip glass"><div><span class="eyebrow">READY WHEN YOU ARE</span><h2>Make your next service effortless.</h2></div><a class="btn primary" href="{{ url_for('main.register') }}">Create customer account ↗</a></section>
+{% endblock %}

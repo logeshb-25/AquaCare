@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Add purifier{% endblock %}{% block content %}
+<div class="form-shell glass"><span class="eyebrow">MY DEVICES</span><h1>Add a purifier</h1><p class="muted">Register your device to keep its service history organized.</p><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Brand *</label><input name="brand" required placeholder="e.g. Kent, Aquaguard">
+<label>Model name</label><input name="model_name" placeholder="Model / product name">
+<label>Serial number</label><input name="serial_number" placeholder="Optional">
+<label>Catalogue model (optional)</label><select name="machine_id"><option value="">Choose a model</option>{% for m in machines %}<option value="{{ m.id }}">{{ m.name }}</option>{% endfor %}</select>
+<button class="btn primary full">Save purifier ↗</button></form></div>{% endblock %}

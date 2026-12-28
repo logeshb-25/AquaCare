@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Messages{% endblock %}{% block content %}
+<div class="form-shell glass"><span class="eyebrow">AQUACARE INBOX</span><h1>Send a message</h1><p class="muted">Keep service conversations in one place.</p><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if current_user.role == 'provider' %}<label>Send to customer</label><select name="recipient_id" required><option value="">Choose customer</option>{% for c in customers %}<option value="{{ c.id }}">{{ c.name }} · {{ c.email }}</option>{% endfor %}</select>{% else %}<div class="notice-inline">Your message will be sent to the service provider.</div>{% endif %}
+<label>Subject</label><input name="subject" required maxlength="140" placeholder="Service question">
+<label>Message</label><textarea name="body" rows="5" required placeholder="Write your message..."></textarea>
+<button class="btn primary full">Send message ↗</button></form></div>{% endblock %}
